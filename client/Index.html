@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium House Price Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="main-container" id="report-container">
+        <div class="glass-card dual-layout">
+            
+            <!-- Left Side: Form -->
+            <div class="form-section">
+                <div class="header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="text-align: left;">
+                            <h1>Bengaluru Homes</h1>
+                            <p>AI-Powered Price Estimation</p>
+                        </div>
+                        <div class="accuracy-widget hidden" id="accuracy-widget" title="Model R² Accuracy Score">
+                            <div class="circular-progress" id="accuracy-circle">
+                                <div class="inner-circle"></div>
+                                <p class="percentage" id="accuracy-text">0%</p>
+                            </div>
+                            <span class="acc-label">Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="sqft">Total Area</label>
+                    <div class="input-wrapper">
+                        <span class="icon">📏</span>
+                        <input id="sqft" type="number" placeholder="e.g. 1200" min="1">
+                        <span class="unit">Sq.Ft</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label for="bhk">Bedrooms</label>
+                        <div class="input-wrapper">
+                            <span class="icon">🛏️</span>
+                            <input id="bhk" type="number" placeholder="e.g. 2" min="1">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="bath">Bathrooms</label>
+                        <div class="input-wrapper">
+                            <span class="icon">🚿</span>
+                            <input id="bath" type="number" placeholder="e.g. 2" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="location">Location</label>
+                    <div class="input-wrapper">
+                        <span class="icon">📍</span>
+                        <input list="locations" id="location" placeholder="Search locality...">
+                        <datalist id="locations"></datalist>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button onclick="predictPrice()" id="predict-btn">
+                        <span class="btn-text">Estimate Price</span>
+                        <div class="spinner" id="spinner"></div>
+                    </button>
+                    <button onclick="downloadPDF()" id="download-btn" class="hidden" title="Download Report">
+                        📥
+                    </button>
+                </div>
+
+                <div id="result-container" class="result-card hidden">
+                    <h3 id="price-display">₹ 0.00 Lakhs</h3>
+                    <p id="pps-display">₹ 0 / sqft</p>
+                </div>
+                
+                <div id="error-message" class="error-msg hidden"></div>
+
+                <div id="recent-searches-container" class="recent-searches hidden">
+                    <h4>Recent Searches</h4>
+                    <div id="recent-list" class="recent-list"></div>
+                </div>
+            </div>
+
+            <!-- Right Side: Map and Chart -->
+            <div class="viz-section">
+                <div class="viz-card">
+                    <h4>Location Map</h4>
+                    <div id="map"></div>
+                </div>
+                
+                <div class="viz-card chart-card hidden" id="chart-container">
+                    <h4>Projected 5-Year Growth</h4>
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+                <div class="viz-card similar-card hidden" id="similar-container">
+                    <h4>Similar Properties in Dataset</h4>
+                    <div id="similar-list" class="similar-list"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
